@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@apollo/client/react";
 import { ALL_AUTHORS, SET_BIRTHYEAR } from "../queries";
 
-const Authors = (props) => {
+const Authors = ({ show, token }) => {
   const [name, setName] = useState("");
   const [born, setBorn] = useState("");
   const result = useQuery(ALL_AUTHORS);
@@ -22,7 +22,7 @@ const Authors = (props) => {
     setBorn("");
   };
 
-  if (!props.show) {
+  if (!show) {
     return null;
   }
 
@@ -51,27 +51,31 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
-      <h3>Set birthyear</h3>
-      <form onSubmit={submit}>
+      {token && (
         <div>
-          name
-          <select onChange={({ target }) => setName(target.value)}>
-            {authors.map((a) => (
-              <option key={a.id} value={`${a.name}`}>
-                {a.name}
-              </option>
-            ))}
-          </select>
+          <h3>Set birthyear</h3>
+          <form onSubmit={submit}>
+            <div>
+              name
+              <select onChange={({ target }) => setName(target.value)}>
+                {authors.map((a) => (
+                  <option key={a.id} value={`${a.name}`}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              born
+              <input
+                value={born}
+                onChange={({ target }) => setBorn(target.value)}
+              />
+            </div>
+            <button type="submit">update author</button>
+          </form>
         </div>
-        <div>
-          born
-          <input
-            value={born}
-            onChange={({ target }) => setBorn(target.value)}
-          />
-        </div>
-        <button type="submit">update author</button>
-      </form>
+      )}
     </div>
   );
 };
