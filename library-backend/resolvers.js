@@ -15,16 +15,14 @@ const resolvers = {
       }
       return Book.find(filters).populate("author", { name: 1 });
     },
-    allAuthors: async () => {
-      return Author.find({});
-      /*authors.map((a) => ({
-        ...a,
-        bookCount: books.filter((b) => b.author === a.name).length,
-      })),*/
-    },
+    allAuthors: async () => Author.find({}),
     me: (root, args, context) => {
       return context.currentUser;
     },
+  },
+  Author: {
+    bookCount: async (root) =>
+      Book.collection.countDocuments({ author: root._id }),
   },
   Mutation: {
     addBook: async (root, args, { currentUser }) => {
