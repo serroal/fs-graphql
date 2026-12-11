@@ -1,3 +1,4 @@
+const { GraphQLError } = require("graphql");
 const Book = require("./models/book");
 const Author = require("./models/author");
 
@@ -28,13 +29,34 @@ const resolvers = {
 
       if (!author) {
         author = new Author({ name: args.author });
-        author.save();
+        try {
+          await author.save();
+        } catch (error) {
+          throw new GraphQLError(`Saving author failed: ${error.message}`, {
+            extensions: {
+              code: "BAD_USER_INPUT",
+              invalidArgs: args.author,
+              error,
+            },
+          });
+        }
       }
 
       book.author = author;
 
-      const savedBook = await book.save();
-      return savedBook.populate("author", { name: 1 });
+      try {
+        await book.save();
+      } catch (error) {
+        throw new GraphQLError(`Saving book failed: ${error.message}`, {
+          extensions: {
+            code: "BAD_USER_INPUT",
+            invalidArgs: args.title,
+            error,
+          },
+        });
+      }
+
+      return book.populate("author", { name: 1 });
     },
     editAuthor: async (root, args) => {
       const author = await Author.findOne({ name: args.name });
