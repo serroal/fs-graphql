@@ -25,6 +25,16 @@ export const ALL_BOOKS = gql`
   }
 `;
 
+export const GET_USER = gql`
+  query {
+    me {
+      username
+      favoriteGenre
+      id
+    }
+  }
+`;
+
 export const ADD_BOOK = gql`
   mutation addBook(
     $title: String!
