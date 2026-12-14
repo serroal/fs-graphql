@@ -49,7 +49,7 @@ const App = () => {
 
       <Recommend show={page === "recommend"} />
 
-      <NewBook show={page === "add"} setError={notify} setPage={setPage} />
+      <NewBook show={page === "add"} setError={notify} />
 
       <LoginForm
         show={page === "login"}

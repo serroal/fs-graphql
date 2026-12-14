@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
 import { ADD_BOOK, ALL_AUTHORS, ALL_BOOKS } from "../queries";
 
-const NewBook = ({ setError, show, setPage }) => {
+const NewBook = ({ setError, show }) => {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [published, setPublished] = useState("");
@@ -30,7 +30,6 @@ const NewBook = ({ setError, show, setPage }) => {
     setAuthor("");
     setGenres([]);
     setGenre("");
-    setPage("books");
   };
 
   const addGenre = () => {
