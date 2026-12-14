@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
 import { ADD_BOOK, ALL_AUTHORS, ALL_BOOKS } from "../queries";
 
-const NewBook = ({ setError, show }) => {
+const NewBook = ({ show, setError }) => {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [published, setPublished] = useState("");
@@ -11,7 +11,15 @@ const NewBook = ({ setError, show }) => {
 
   const [addBook] = useMutation(ADD_BOOK, {
     onError: (error) => setError(error.message),
-    refetchQueries: [{ query: ALL_AUTHORS }, { query: ALL_BOOKS }],
+    refetchQueries: [{ query: ALL_AUTHORS }],
+    update: (cache, { data }) => {
+      cache.updateQuery(
+        { query: ALL_BOOKS, variables: { genre: null } },
+        ({ allBooks }) => {
+          return { allBooks: allBooks.concat(data.addBook) };
+        },
+      );
+    },
   });
 
   if (!show) {
