@@ -1,23 +1,29 @@
+import { useState } from "react";
 import { useQuery } from "@apollo/client/react";
 import { ALL_BOOKS } from "../queries";
 
 const Books = (props) => {
-  const result = useQuery(ALL_BOOKS);
+  const [filter, setFilter] = useState(null);
+  const allBooksResult = useQuery(ALL_BOOKS);
+  const filteredResult = useQuery(ALL_BOOKS, { variables: { genre: filter } });
 
   if (!props.show) {
     return null;
   }
 
-  if (result.loading) {
+  if (filteredResult.loading || allBooksResult.loading) {
     return <div>loading...</div>;
   }
 
-  const books = result.data.allBooks;
+  const books = filteredResult.data.allBooks;
+  const genres = [
+    ...new Set(allBooksResult.data.allBooks.flatMap((book) => book.genres)),
+  ];
 
   return (
     <div>
       <h2>books</h2>
-
+      {filter && <p>in genre {filter}</p>}
       <table>
         <tbody>
           <tr>
@@ -34,6 +40,14 @@ const Books = (props) => {
           ))}
         </tbody>
       </table>
+      <div>
+        {genres.map((genre) => (
+          <button key={genre} onClick={() => setFilter(genre)}>
+            {genre}
+          </button>
+        ))}
+        <button onClick={() => setFilter(null)}>all genres</button>
+      </div>
     </div>
   );
 };
