@@ -13,8 +13,8 @@ const LoginForm = ({ show, setError, setToken, setPage }) => {
       localStorage.setItem("library-user-token", token);
       setPage("authors");
     },
-    onError: (error) => {
-      setError(error.message);
+    onError: () => {
+      setError("login failed");
     },
   });
 
@@ -33,19 +33,23 @@ const LoginForm = ({ show, setError, setToken, setPage }) => {
     <div>
       <form onSubmit={submit}>
         <div>
-          name
-          <input
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
+          <label>
+            username
+            <input
+              value={username}
+              onChange={({ target }) => setUsername(target.value)}
+            />
+          </label>
         </div>
         <div>
-          password
-          <input
-            type="password"
-            value={password}
-            onChange={({ target }) => setPassword(target.value)}
-          />
+          <label>
+            password
+            <input
+              type="password"
+              value={password}
+              onChange={({ target }) => setPassword(target.value)}
+            />
+          </label>
         </div>
         <button type="submit">login</button>
       </form>

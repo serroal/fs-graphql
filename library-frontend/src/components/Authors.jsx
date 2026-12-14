@@ -57,7 +57,10 @@ const Authors = ({ show, token }) => {
           <form onSubmit={submit}>
             <div>
               name
-              <select onChange={({ target }) => setName(target.value)}>
+              <select
+                name="name"
+                onChange={({ target }) => setName(target.value)}
+              >
                 {authors.map((a) => (
                   <option key={a.id} value={`${a.name}`}>
                     {a.name}
@@ -66,11 +69,13 @@ const Authors = ({ show, token }) => {
               </select>
             </div>
             <div>
-              born
-              <input
-                value={born}
-                onChange={({ target }) => setBorn(target.value)}
-              />
+              <label>
+                born
+                <input
+                  value={born}
+                  onChange={({ target }) => setBorn(target.value)}
+                />
+              </label>
             </div>
             <button type="submit">update author</button>
           </form>

@@ -21,6 +21,13 @@ const App = () => {
     setPage("authors");
   };
 
+  const notify = (message) => {
+    setErrorMessage(message);
+    setTimeout(() => {
+      setErrorMessage(null);
+    }, 5000);
+  };
+
   return (
     <div>
       <div>
@@ -34,17 +41,19 @@ const App = () => {
         {token && <button onClick={() => onLogout()}>logout</button>}
       </div>
 
+      {errorMessage && <div>{errorMessage}</div>}
+
       <Authors show={page === "authors"} token={token} />
 
       <Books show={page === "books"} />
 
       <Recommend show={page === "recommend"} />
 
-      <NewBook show={page === "add"} />
+      <NewBook show={page === "add"} setError={notify} setPage={setPage} />
 
       <LoginForm
         show={page === "login"}
-        setError={setErrorMessage}
+        setError={notify}
         setToken={setToken}
         setPage={setPage}
       />

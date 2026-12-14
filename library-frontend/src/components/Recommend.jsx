@@ -2,27 +2,29 @@ import { useQuery } from "@apollo/client/react";
 import { ALL_BOOKS, GET_USER } from "../queries";
 
 const Recommend = (props) => {
-  const currentUser = useQuery(GET_USER);
+  const currentUser = useQuery(GET_USER, { skip: !props.show });
+  const favoriteGenre = currentUser.data?.me?.favoriteGenre;
+
   const filteredResult = useQuery(ALL_BOOKS, {
-    variables: { genre: currentUser.data?.me.favoriteGenre },
+    variables: { genre: favoriteGenre },
+    skip: !props.show || !favoriteGenre,
   });
 
   if (!props.show) {
     return null;
   }
 
-  const books = filteredResult.data.allBooks;
-
   if (filteredResult.loading || currentUser.loading) {
     return <div>loading...</div>;
   }
+
+  const books = filteredResult.data?.allBooks ?? [];
 
   return (
     <div>
       <h2>recommendations</h2>
       <p>
-        books in your favorite genre{" "}
-        <strong>{currentUser.data?.me.favoriteGenre}</strong>
+        books in your favorite genre <strong>{favoriteGenre}</strong>
       </p>
       <table>
         <tbody>
